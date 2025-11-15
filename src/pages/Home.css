@@ -1,0 +1,61 @@
+.dark-tabs {
+  --background: #1a1a1a;
+  --color: #ffffff;
+}
+
+.dark-tabs ion-router-outlet {
+  padding-bottom: 100px;
+}
+
+.dark-tab-bar {
+  --background: rgba(20, 20, 20, 0.15);
+  --color: #8e8e93;
+  --color-selected: #ff2d55;
+  backdrop-filter: blur(80px) saturate(250%) brightness(1.1);
+  -webkit-backdrop-filter: blur(80px) saturate(250%) brightness(1.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 35px;
+  margin: 0 12px;
+  position: fixed;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  height: 70px;
+}
+
+.dark-tab-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.02));
+  border-radius: 35px;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.dark-tab-bar ion-tab-button {
+  --color: #8e8e93;
+  --color-selected: #ff2d55;
+  position: relative;
+  z-index: 1;
+}
+
+.dark-tab-bar ion-tab-button.tab-selected {
+  --color: #ff2d55;
+}
+
+.dark-tab-bar ion-tab-button ion-icon {
+  font-size: 26px;
+  margin-bottom: 2px;
+}
+
+.dark-tab-bar ion-tab-button ion-label {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 2px;
+}

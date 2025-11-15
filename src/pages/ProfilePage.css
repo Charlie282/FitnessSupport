@@ -1,0 +1,25 @@
+.profile-page-container {
+  padding: 16px;
+}
+
+.dark-card ion-card-title {
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.profile-input {
+  --color: #ffffff;
+  --placeholder-color: #888888;
+}
+
+.dark-item ion-label {
+  color: #cccccc;
+  font-size: 14px;
+}
+
+.save-button {
+  --background: #4CAF50;
+  --color: #ffffff;
+  --border-radius: 8px;
+  margin-top: 24px;
+}
