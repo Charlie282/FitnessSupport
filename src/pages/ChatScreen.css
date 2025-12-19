@@ -1,5 +1,5 @@
 .chat-content {
-  --background: #1a1a1a;
+  --background: #0f1419;
 }
 
 .messages-container {
@@ -7,6 +7,14 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.date-separator {
+  text-align: center;
+  color: #8b949e;
+  font-size: 13px;
+  margin: 16px 0;
+  font-weight: 500;
 }
 
 .message {
@@ -30,13 +38,13 @@
 }
 
 .message.user .message-bubble {
-  background: #4CAF50;
-  color: #ffffff;
+  background: #1e2a35;
+  color: #e6edf3;
 }
 
 .message.expert .message-bubble {
-  background: #2d2d2d;
-  color: #ffffff;
+  background: #00cfcc;
+  color: #0f1419;
 }
 
 .message-bubble p {
@@ -49,43 +57,240 @@
   opacity: 0.7;
 }
 
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 16px !important;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0f1419;
+  animation: typing 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+
+  30% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
 .dark-toolbar {
-  --background: rgba(20, 20, 20, 0.15);
-  --color: #ffffff;
-  backdrop-filter: blur(80px) saturate(250%) brightness(1.1);
-  -webkit-backdrop-filter: blur(80px) saturate(250%) brightness(1.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  --background: #0f1419;
+  --color: #e6edf3;
+  --border-width: 0 !important;
+  --padding-start: 0;
+  --padding-end: 0;
+  --min-height: 88px;
+}
+
+ion-header {
+  box-shadow: none !important;
+}
+
+ion-header::after {
+  display: none !important;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+  height: 64px;
+  background: rgba(30, 30, 30, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 35px;
+  margin: 12px;
+  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.header-title {
+  flex: 1;
+  padding: 0;
+}
+
+.expert-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+.expert-specialty {
+  font-size: 12px;
+  color: #8b949e;
+  margin-top: 2px;
+}
+
+.header-avatar {
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+}
+
+ion-back-button {
+  --color: #e6edf3;
+  font-size: 14px;
 }
 
 .dark-footer {
-  --background: #1a1a1a;
-  border-top: 1px solid #404040;
+  --background: #0f1419;
+  border-top: 1px solid #21262d;
 }
 
 .message-input-container {
   display: flex;
   align-items: flex-end;
   padding: 12px;
-  gap: 8px;
+  position: relative;
+  min-height: 60px;
 }
 
 .message-input {
-  --background: #2d2d2d;
-  --color: #ffffff;
-  --placeholder-color: #888888;
+  /* --background: #1e2a35; */
+  --color: #e6edf3;
+  --placeholder-color: #7d8590;
   --padding-start: 16px;
-  --padding-end: 16px;
+  --padding-end: 50px;
   --padding-top: 12px;
   --padding-bottom: 12px;
-  border-radius: 20px;
+  padding-left: 15px !important;
+  /* Force padding if variables fail */
+  padding-right: 50px !important;
+  padding-bottom: 10px !important;
+  border-radius: 25px !important;
   flex: 1;
+  border: 1px solid #30363d;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+.message-input textarea {
+  border-radius: 25px !important;
+  max-height: 120px !important;
 }
 
 .send-button {
-  --background: #4CAF50;
+  --background: #3fb68b;
   --border-radius: 50%;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   margin: 0;
+  --color: #0f1419;
+  position: absolute;
+  right: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  --padding-start: 0;
+  --padding-end: 0;
+  z-index: 10;
+  min-height: 36px;
+}
+
+/* Markdown Content Styles */
+.markdown-content {
+  font-size: 15px;
+  line-height: 1.6;
+  color: inherit;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.markdown-content p:first-child {
+  margin-top: 0;
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content pre {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.markdown-content code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+}
+
+.markdown-content hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 12px 0;
+}
+
+.markdown-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+/* Dark background adjustments for expert messages */
+.message.expert .markdown-content strong {
+  color: #000000 !important;
+}
+
+.message.expert .markdown-content em {
+  color: #1a1a1a !important;
+}
+
+.message.expert .markdown-content a {
+  color: #0066cc !important;
+  font-weight: 600;
+}
+
+.message.expert .markdown-content blockquote {
+  border-left-color: #0066cc !important;
+  color: #333333 !important;
+}
+
+.message.expert .markdown-content code {
+  background: rgba(0, 0, 0, 0.15) !important;
+  color: #0f1419 !important;
+}
+
+.message.expert .markdown-content pre {
+  background: rgba(0, 0, 0, 0.15) !important;
+}
+
+.message.expert .markdown-content pre code {
+  color: #0f1419 !important;
+}
+
+/* User messages keep original dark theme colors */
+.message.user .markdown-content {
+  color: #e6edf3;
+}
+
+.message.user .markdown-content code {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #e6edf3 !important;
+}
+
+.message.user .markdown-content pre {
+  background: rgba(255, 255, 255, 0.1) !important;
 }

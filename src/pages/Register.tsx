@@ -52,14 +52,6 @@ const Register: React.FC<RegisterProps> = ({ onLoginClick, onRegisterSuccess }) 
 
   const handlePhysicalDetails = async (e: React.FormEvent) => {
     e.preventDefault()
-    await submitPhysicalDetailsData()
-  }
-
-  const handleSkip = async () => {
-    onRegisterSuccess()
-  }
-
-  const submitPhysicalDetailsData = async () => {
     setError('')
     
     try {
@@ -204,17 +196,6 @@ const Register: React.FC<RegisterProps> = ({ onLoginClick, onRegisterSuccess }) 
 
                 <IonButton type="submit" expand="block" className="register-button" disabled={isSubmittingDetails}>
                   {isSubmittingDetails ? 'Saving Details...' : 'Continue'}
-                </IonButton>
-
-                <IonButton 
-                  type="button" 
-                  expand="block" 
-                  fill="clear" 
-                  onClick={handleSkip}
-                  className="skip-button"
-                  disabled={isSubmittingDetails}
-                >
-                  Skip for now
                 </IonButton>
               </form>
             )}

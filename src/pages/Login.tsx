@@ -22,15 +22,19 @@ const Login: React.FC<LoginProps> = ({ onRegisterClick, onLoginSuccess }) => {
     setError('')
     
     try {
+
       const response = await login({ email, password }).unwrap()
+      console.log("logon Details",response , { id: response.id, name: response.name, email: response.email })
       const user = { id: response.id, name: response.name, email: response.email }
       localStorage.setItem('token', response.token)
       localStorage.setItem('user', JSON.stringify(user))
       dispatch(setCredentials({ user, token: response.token }))
       console.log('Login successful:', response)
       onLoginSuccess()
-    } catch (err) {
-      setError('Invalid email or password')
+    } catch (err: any) {
+
+      console.error('Login error:', err?.data?.message)
+      setError(err?.data?.message || 'Invalid email or password')
     }
   }
 

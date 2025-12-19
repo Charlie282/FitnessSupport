@@ -18,13 +18,17 @@ export interface PhysicalDetailsRequest {
   age?: number
   height?: number
   weight?: number
+  gender?: string
 }
 
 export interface AuthResponse {
-  id: string
-  name: string
-  email: string
   token: string
+
+  id: string
+  email: string
+  name: string
+
+
 }
 
 export const authApi = createApi({

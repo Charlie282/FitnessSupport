@@ -6,13 +6,20 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Home from './pages/Home'
 
+// import { StatusBar, Style } from '@capacitor/status-bar' 
+// actually, we can't use this plugin because it fails to install.
+// We will rely on CSS safe areas.
+
 function App() {
   const [showLogin, setShowLogin] = useState(true)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const dispatch = useDispatch()
   console.log('isAuthenticated' , isAuthenticated)
+  
   useEffect(() => {
+    // StatusBar initialization removed due to install failure
+
     const token = localStorage.getItem('token')
     const user = localStorage.getItem('user')
     console.log('Checking auth - token:', token, 'user:', user)
@@ -39,19 +46,19 @@ function App() {
   }
 
   if (isLoading) {
-    return <IonApp></IonApp>
+    return <IonApp className="safe-area-top safe-area-bottom"></IonApp>
   }
 
   if (isAuthenticated) {
     return (
-      <IonApp>
+      <IonApp className="safe-area-top safe-area-bottom">
         <Home />
       </IonApp>
     )
   }
 
   return (
-    <IonApp>
+    <IonApp className="safe-area-top safe-area-bottom">
       {showLogin ? (
         <Login onRegisterClick={() => setShowLogin(false)} onLoginSuccess={handleAuthSuccess} />
       ) : (

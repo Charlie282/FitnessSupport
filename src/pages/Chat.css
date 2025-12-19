@@ -14,13 +14,21 @@
 }
 
 .app-header {
-  padding: 20px 20px 16px 20px;
-  text-align: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 20px 20px 16px 0px;
+  text-align: left;
+  background-color: #202020;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .app-logo {
-  height: 50px;
-  width: 260px;
+  height: 35px;
+  width: 180px;
   object-fit: cover;
 }
 
@@ -29,85 +37,98 @@
 }
 
 .experts-section {
-  padding: 0 20px;
+  padding: 75px 20px 0 20px;
 }
 
 .experts-section h2 {
   color: #ffffff;
   font-size: 20px;
   font-weight: 600;
-  margin-bottom: 4px;
+  /* margin-bottom: px; */
 }
 
 .section-subtitle {
   color: #888888;
   font-size: 14px;
-  margin-bottom: 20px;
+  /* margin-bottom: 20px; */
 }
 
 .experts-grid {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  padding-bottom: 80px;
 }
 
 .expert-card {
   --background: #2d2d2d;
   --color: #ffffff;
   margin: 0;
-  border-radius: 12px;
+  border-radius: 16px;
+  overflow: hidden;
 }
 
-.expert-info {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.expert-card ion-card-content {
+  padding: 0;
 }
 
 .expert-image {
-  width: 60px;
-  height: 60px;
-  border-radius: 8px;
+  width: 100%;
+  height: 230px;
   object-fit: cover;
+  border-radius: 16px 16px 0 0;
+}
+
+.expert-details {
+  padding: 16px;
+  background: #2d2d2d;
 }
 
 .expert-details h3 {
   color: #ffffff;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
-.specialty {
+.languages {
   color: #888888;
   font-size: 14px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
-.expert-meta {
+.tags {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
-.experience {
-  color: #cccccc;
-  font-size: 12px;
-}
-
-.rating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.star-icon {
-  color: #FFD700;
-  font-size: 14px;
-}
-
-.rating span {
+.tag {
+  background: transparent;
+  border: 1px solid #555555;
   color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.description {
+  color: #cccccc;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.skeleton-card {
+  pointer-events: none;
+}
+
+.skeleton-image {
+  background: #2d2d2d;
+}
+
+ion-skeleton-text {
+  --background: #3d3d3d;
+  --background-rgb: 61, 61, 61;
 }
