@@ -50,6 +50,7 @@ function App() {
   }
 
   if (isAuthenticated) {
+    console.log('Authenticated - rendering Home')
     return (
       <IonApp className="safe-area-top safe-area-bottom">
         <Home />

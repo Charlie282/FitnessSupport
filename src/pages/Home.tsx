@@ -2,7 +2,7 @@ import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, IonRouterOutlet } 
 import { IonReactRouter } from '@ionic/react-router'
 import { Route, Redirect, useLocation } from 'react-router-dom'
 import { chatbubbles, nutrition, person } from 'ionicons/icons'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Chat from './Chat'
 import Diet from './Diet'
 import Profile from './Profile'
@@ -41,6 +41,18 @@ const TabBarWrapper: React.FC<{ activeTab: number; setActiveTab: (tab: number) =
 
 const Home: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0)
+  console.log('activeTab', activeTab)
+
+  useEffect(() => {
+    // Check if user just logged in
+    const justLoggedIn = sessionStorage.getItem('justLoggedIn')
+    if (justLoggedIn === 'true') {
+      // Clear the flag
+      sessionStorage.removeItem('justLoggedIn')
+      // Force navigation to experts page
+      window.history.replaceState(null, '', '/home/experts')
+    }
+  }, [])
 
   return (
     <>

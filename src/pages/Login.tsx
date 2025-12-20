@@ -28,6 +28,8 @@ const Login: React.FC<LoginProps> = ({ onRegisterClick, onLoginSuccess }) => {
       const user = { id: response.id, name: response.name, email: response.email }
       localStorage.setItem('token', response.token)
       localStorage.setItem('user', JSON.stringify(user))
+      // Set flag to indicate fresh login
+      sessionStorage.setItem('justLoggedIn', 'true')
       dispatch(setCredentials({ user, token: response.token }))
       console.log('Login successful:', response)
       onLoginSuccess()

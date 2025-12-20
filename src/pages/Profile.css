@@ -114,7 +114,7 @@
 
 /* Physical Details */
 .physical-details {
-  padding: 24px;
+  padding: 24px 24px 0px 24px;
 }
 
 .section-header {
@@ -231,7 +231,7 @@
 
 /* Logout Section */
 .logout-section {
-  padding: 20px 0 0;
+  padding: 10px 0 0;
 }
 
 .logout-btn {

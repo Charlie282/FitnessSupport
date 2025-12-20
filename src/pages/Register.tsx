@@ -62,6 +62,8 @@ const Register: React.FC<RegisterProps> = ({ onLoginClick, onRegisterSuccess }) 
         weight: weight ? parseInt(weight) : undefined,
       }).unwrap()
       
+      // Set flag to indicate fresh registration/login
+      sessionStorage.setItem('justLoggedIn', 'true')
       onRegisterSuccess()
     } catch (err) {
       setShowToast(true)

@@ -42,7 +42,8 @@ const Profile: React.FC = () => {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
     dispatch(logout())
-    window.location.reload()
+    // Replace current history entry to prevent navigation back to profile
+    window.location.replace('/')
   }
 
   const handleSave = async () => {
